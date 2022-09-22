@@ -19,5 +19,8 @@ if __name__ == '__main__':
     results = parser.parse_args()
 
     idlist, nr_hits = search_pubmed(results.term, results.max_nr)
+
+    logger.info(f"{len(idlist)=} / {nr_hits=}")
+
     articles = retrieve_articles(idlist)
     json.dump(articles, open('articles.json', 'w'))
