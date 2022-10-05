@@ -1,6 +1,7 @@
 import logging
 import argparse
 import json
+import os
 
 from pubmed import retrieve_articles
 from pubmed import search_pubmed
@@ -23,4 +24,8 @@ if __name__ == '__main__':
     logger.info(f"{len(idlist)=} / {nr_hits=}")
 
     articles = retrieve_articles(idlist)
-    json.dump(articles, open('articles.json', 'w'))
+
+    if not os.path.exists('output/'):
+        os.mkdir('output')
+        
+    json.dump(articles, open(f'output/articles-{results.term}-{results.max_nr}.json', 'w+'))
