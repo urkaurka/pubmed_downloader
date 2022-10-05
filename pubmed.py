@@ -6,7 +6,7 @@ from lxml import etree as ElementTree
 logger = logging.getLogger(__name__)
 
 
-def search_pubmed(term_in: str, max_nr: int=20) -> tuple[int, list[str]]:
+def search_pubmed(term_in: str, max_nr: int=20) -> tuple[list[str], int]:
     """Search in PUBMED for term_in and return the number of hits
     and a list of PUBMED doc id"""
 
@@ -38,11 +38,11 @@ def retrieve_articles(ids: list[str]):
     articles = []
     for pubmed_article in tree.xpath("//PubmedArticle"):
         article_data = {
-            'title': pubmed_article.xpath("//ArticleTitle")[0].text,
+            'title': pubmed_article.xpath(".//ArticleTitle")[0].text,
             'abstracts': [{'Label': at.attrib.get('Label', 'without Label'),
                            'NlmCategory': at.attrib.get('NlmCategory', 'without NlmCategory'),
                            'text': at.text}
-                          for at in tree.xpath("//AbstractText")]
+                          for at in pubmed_article.xpath(".//AbstractText")]
         }
         articles.append(article_data)
     return articles
