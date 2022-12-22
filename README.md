@@ -1,4 +1,4 @@
-# pubmed_dounloader
+# pubmed_downloader
 
 ## utility for retrieve_articles from PUBMED
 
