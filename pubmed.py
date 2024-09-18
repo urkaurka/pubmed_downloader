@@ -6,7 +6,7 @@ from lxml import etree as ElementTree
 logger = logging.getLogger(__name__)
 
 
-def search_pubmed(term_in: str, max_nr: int=20) -> tuple[list[str], int]:
+def search_pubmed(term_in: str, max_nr: int = 20) -> tuple[list[str], int]:
     """Search in PUBMED for term_in and return the number of hits
     and a list of PUBMED doc id"""
 
@@ -17,6 +17,7 @@ def search_pubmed(term_in: str, max_nr: int=20) -> tuple[list[str], int]:
           f"&retmax={max_nr}"\
           "&sort=relevance"\
           f"&term={term}"
+    print(f"{url=}")
     res = requests.get(url)
     if not res.ok:
         logger.error("some problem with initial query")
